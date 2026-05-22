@@ -52,10 +52,42 @@ const LANG_COLORS = {
 };
 
 const FALLBACK_PROJECTS = [
-  { id: 1, name: "3D Portfolio", description: "Immersive portfolio with Three.js and GSAP animations", html_url: `https://github.com/${GITHUB_USERNAME}`, language: "JavaScript", stargazers_count: 0 },
-  { id: 2, name: "Real-time Chat App", description: "Scalable chat with Socket.io, Redis pub/sub and JWT auth", html_url: `https://github.com/${GITHUB_USERNAME}`, language: "TypeScript", stargazers_count: 0 },
-  { id: 3, name: "AI Dashboard", description: "Analytics dashboard with OpenAI integration and live charts", html_url: `https://github.com/${GITHUB_USERNAME}`, language: "React", stargazers_count: 0 },
+  {
+    id: 1,
+    name: "3D Portfolio",
+    description: "Immersive portfolio with Three.js and GSAP animations",
+    html_url: `https://github.com/${GITHUB_USERNAME}`,
+    language: "JavaScript",
+    stargazers_count: 0,
+  },
+  {
+    id: 2,
+    name: "Real-time Chat App",
+    description: "Scalable chat with Socket.io, Redis pub/sub and JWT auth",
+    html_url: `https://github.com/${GITHUB_USERNAME}`,
+    language: "TypeScript",
+    stargazers_count: 0,
+  },
+  {
+    id: 3,
+    name: "AI Dashboard",
+    description: "Analytics dashboard with OpenAI integration and live charts",
+    html_url: `https://github.com/${GITHUB_USERNAME}`,
+    language: "React",
+    stargazers_count: 0,
+  },
 ];
+
+/* ─── EMAILJS CONFIG ─────────────────────────────────────── */
+// FIX: Added reply_to so emails show the sender's address, not yours.
+// In your EmailJS template, make sure you set:
+//   Reply-To field → {{reply_to}}
+// That way when you hit "Reply" in Gmail, it goes to the visitor, not yourself.
+const EMAILJS = {
+  serviceId: "service_xivrdb3",
+  templateId: "template_kfs6iju",
+  publicKey: "SO5xkr3wBI9iPeOjz",
+};
 
 /* ─── PARTICLE CANVAS ────────────────────────────────────── */
 function Particles() {
@@ -141,18 +173,24 @@ function SkillBar({ skill, visible }) {
         </span>
         <span style={{ fontSize: 12, color: "#60a5fa" }}>{skill.level}%</span>
       </div>
-      <div style={{
-        height: 5, background: "rgba(255,255,255,0.07)",
-        borderRadius: 100, overflow: "hidden",
-      }}>
-        <div style={{
-          height: "100%",
-          width: visible ? `${skill.level}%` : "0%",
-          background: "linear-gradient(90deg,#60a5fa,#818cf8)",
+      <div
+        style={{
+          height: 5,
+          background: "rgba(255,255,255,0.07)",
           borderRadius: 100,
-          transition: "width 1.2s cubic-bezier(0.4,0,0.2,1)",
-          transitionDelay: "0.2s",
-        }} />
+          overflow: "hidden",
+        }}
+      >
+        <div
+          style={{
+            height: "100%",
+            width: visible ? `${skill.level}%` : "0%",
+            background: "linear-gradient(90deg,#60a5fa,#818cf8)",
+            borderRadius: 100,
+            transition: "width 1.2s cubic-bezier(0.4,0,0.2,1)",
+            transitionDelay: "0.2s",
+          }}
+        />
       </div>
     </div>
   );
@@ -164,7 +202,9 @@ function useVisible(ref) {
   useEffect(() => {
     if (!ref.current) return;
     const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) setVisible(true); },
+      ([e]) => {
+        if (e.isIntersecting) setVisible(true);
+      },
       { threshold: 0.15 }
     );
     obs.observe(ref.current);
@@ -177,44 +217,50 @@ function useVisible(ref) {
 function SectionHeader({ title, sub }) {
   return (
     <div style={{ textAlign: "center", marginBottom: 56 }}>
-      <p style={{
-        fontSize: 12, fontWeight: 700, letterSpacing: "0.18em",
-        color: "#60a5fa", textTransform: "uppercase", marginBottom: 10,
-      }}>
+      <p
+        style={{
+          fontSize: 12,
+          fontWeight: 700,
+          letterSpacing: "0.18em",
+          color: "#60a5fa",
+          textTransform: "uppercase",
+          marginBottom: 10,
+        }}
+      >
         {sub}
       </p>
-      <h2 style={{
-        fontSize: "clamp(1.8rem,3.5vw,2.6rem)", fontWeight: 800,
-        color: "#f1f5f9", lineHeight: 1.2, marginBottom: 16,
-      }}>
+      <h2
+        style={{
+          fontSize: "clamp(1.8rem,3.5vw,2.6rem)",
+          fontWeight: 800,
+          color: "#f1f5f9",
+          lineHeight: 1.2,
+          marginBottom: 16,
+        }}
+      >
         {title}
       </h2>
-      <div style={{
-        width: 52, height: 3,
-        background: "linear-gradient(90deg,#60a5fa,#818cf8)",
-        borderRadius: 100, margin: "0 auto",
-      }} />
+      <div
+        style={{
+          width: 52,
+          height: 3,
+          background: "linear-gradient(90deg,#60a5fa,#818cf8)",
+          borderRadius: 100,
+          margin: "0 auto",
+        }}
+      />
     </div>
   );
 }
 
 /* ─── CONTACT FORM (EmailJS) ─────────────────────────────── */
-// HOW TO SET UP:
-// 1. Go to https://emailjs.com → sign up (free)
-// 2. Add an Email Service (Gmail etc.) → copy the Service ID
-// 3. Create an Email Template with variables: {{from_name}}, {{from_email}}, {{message}}
-//    Copy the Template ID
-// 4. Go to Account → copy your Public Key
-// 5. Paste all three values below
-const EMAILJS = {
-  serviceId: "service_xivrdb3",
-  templateId: "template_kfs6iju",
-  publicKey: "SO5xkr3wBI9iPeOjz",
-};
+// ✅ FIX: Added `reply_to` param so the email "From" shows the visitor's address.
+// In your EmailJS template editor, set the "Reply To" field to: {{reply_to}}
+// This ensures when you receive a message, replying goes to the visitor — not back to yourself.
 
 function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle");
 
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -233,6 +279,10 @@ function ContactForm() {
           template_params: {
             from_name: form.name,
             from_email: form.email,
+            // ✅ KEY FIX: reply_to is set to visitor's email
+            // Go to EmailJS → Your Template → set "Reply To" to {{reply_to}}
+            // Now when you receive the email and hit Reply, it goes to the visitor!
+            reply_to: form.email,
             message: form.message,
           },
         }),
@@ -249,42 +299,63 @@ function ContactForm() {
   };
 
   const inputStyle = {
-    width: "100%", padding: "12px 16px",
+    width: "100%",
+    padding: "12px 16px",
     background: "rgba(255,255,255,0.04)",
     border: "1px solid rgba(255,255,255,0.1)",
-    borderRadius: 10, color: "#e2e8f0",
-    fontSize: 14, outline: "none",
+    borderRadius: 10,
+    color: "#e2e8f0",
+    fontSize: 14,
+    outline: "none",
     transition: "border-color 0.2s",
     marginBottom: 14,
     fontFamily: "inherit",
+    boxSizing: "border-box",
   };
 
-  if (status === "sent") return (
-    <div style={{
-      padding: "28px 20px", textAlign: "center",
-      background: "rgba(74,222,128,0.07)",
-      border: "1px solid rgba(74,222,128,0.2)",
-      borderRadius: 14, marginBottom: 28,
-    }}>
-      <div style={{ fontSize: 36, marginBottom: 10 }}>✅</div>
-      <p style={{ color: "#4ade80", fontWeight: 600, fontSize: 16 }}>Message sent!</p>
-      <p style={{ color: "#64748b", fontSize: 13, marginTop: 6 }}>I'll get back to you soon.</p>
-      <button
-        onClick={() => setStatus("idle")}
+  if (status === "sent")
+    return (
+      <div
         style={{
-          marginTop: 16, padding: "8px 20px",
-          background: "transparent", border: "1px solid rgba(255,255,255,0.1)",
-          borderRadius: 8, color: "#94a3b8", fontSize: 13, cursor: "pointer",
+          padding: "28px 20px",
+          textAlign: "center",
+          background: "rgba(74,222,128,0.07)",
+          border: "1px solid rgba(74,222,128,0.2)",
+          borderRadius: 14,
+          marginBottom: 28,
         }}
       >
-        Send another
-      </button>
-    </div>
-  );
+        <div style={{ fontSize: 36, marginBottom: 10 }}>✅</div>
+        <p style={{ color: "#4ade80", fontWeight: 600, fontSize: 16 }}>Message sent!</p>
+        <p style={{ color: "#64748b", fontSize: 13, marginTop: 6 }}>I'll get back to you soon.</p>
+        <button
+          onClick={() => setStatus("idle")}
+          style={{
+            marginTop: 16,
+            padding: "8px 20px",
+            background: "transparent",
+            border: "1px solid rgba(255,255,255,0.1)",
+            borderRadius: 8,
+            color: "#94a3b8",
+            fontSize: 13,
+            cursor: "pointer",
+          }}
+        >
+          Send another
+        </button>
+      </div>
+    );
 
   return (
     <div style={{ textAlign: "left", marginBottom: 28 }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 14 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 14,
+          marginBottom: 14,
+        }}
+      >
         <input
           name="name"
           placeholder="Your name"
@@ -318,12 +389,17 @@ function ContactForm() {
         onClick={handleSubmit}
         disabled={status === "sending"}
         style={{
-          width: "100%", padding: "14px",
-          background: status === "sending"
-            ? "rgba(37,99,235,0.5)"
-            : "linear-gradient(135deg,#2563eb,#4f46e5)",
-          border: "none", borderRadius: 12, color: "#fff",
-          fontSize: 15, fontWeight: 700,
+          width: "100%",
+          padding: "14px",
+          background:
+            status === "sending"
+              ? "rgba(37,99,235,0.5)"
+              : "linear-gradient(135deg,#2563eb,#4f46e5)",
+          border: "none",
+          borderRadius: 12,
+          color: "#fff",
+          fontSize: 15,
+          fontWeight: 700,
           boxShadow: "0 6px 28px rgba(37,99,235,0.3)",
           transition: "all 0.2s",
           opacity: status === "sending" ? 0.7 : 1,
@@ -332,6 +408,102 @@ function ContactForm() {
       >
         {status === "sending" ? "Sending…" : "✉️ Send Message"}
       </button>
+    </div>
+  );
+}
+
+/* ─── PROJECT CARD ───────────────────────────────────────── */
+// ✅ FIX: Uses window.open() via onClick instead of relying on <a> tag with cursor:none override
+function ProjectCard({ repo }) {
+  const handleOpen = () => {
+    window.open(repo.html_url, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <div
+      className="proj-card"
+      onClick={handleOpen}
+      style={{
+        background: "rgba(255,255,255,0.025)",
+        border: "1px solid rgba(255,255,255,0.07)",
+        borderRadius: 18,
+        padding: 26,
+        transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
+        display: "flex",
+        flexDirection: "column",
+        cursor: "pointer",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-start",
+          marginBottom: 12,
+        }}
+      >
+        <div style={{ fontSize: 28 }}>📁</div>
+        <span
+          style={{
+            color: "#60a5fa",
+            fontSize: 18,
+            fontWeight: 700,
+            userSelect: "none",
+          }}
+        >
+          ↗
+        </span>
+      </div>
+
+      <h3
+        style={{
+          fontSize: 17,
+          fontWeight: 700,
+          color: "#e2e8f0",
+          marginBottom: 8,
+        }}
+      >
+        {repo.name}
+      </h3>
+      <p
+        style={{
+          fontSize: 14,
+          color: "#475569",
+          lineHeight: 1.65,
+          flexGrow: 1,
+          marginBottom: 20,
+        }}
+      >
+        {repo.description || "No description provided."}
+      </p>
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <div
+            style={{
+              width: 11,
+              height: 11,
+              borderRadius: "50%",
+              background: LANG_COLORS[repo.language] || "#64748b",
+            }}
+          />
+          <span style={{ fontSize: 12, color: "#475569" }}>
+            {repo.language || "Code"}
+          </span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+          <span style={{ fontSize: 13 }}>⭐</span>
+          <span style={{ fontSize: 12, color: "#475569" }}>
+            {repo.stargazers_count || 0}
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -349,7 +521,6 @@ export default function App() {
 
   const fullText = "Full Stack Developer & UI Engineer";
 
-  // Typewriter effect
   useEffect(() => {
     let i = 0;
     const t = setInterval(() => {
@@ -360,9 +531,10 @@ export default function App() {
     return () => clearInterval(t);
   }, []);
 
-  // Fetch GitHub repos
   useEffect(() => {
-    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=stars&per_page=6`)
+    fetch(
+      `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=stars&per_page=6`
+    )
       .then((r) => r.json())
       .then((d) => {
         if (Array.isArray(d)) {
@@ -370,20 +542,21 @@ export default function App() {
           setRepos(filtered);
         }
       })
-      .catch(() => { /* silently fall back to FALLBACK_PROJECTS */ });
+      .catch(() => { });
   }, []);
 
-  // Custom cursor tracking
   useEffect(() => {
     const fn = (e) => setMouse({ x: e.clientX, y: e.clientY });
     window.addEventListener("mousemove", fn);
     return () => window.removeEventListener("mousemove", fn);
   }, []);
 
-  // Active nav section tracking
   useEffect(() => {
     const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) setActiveNav(e.target.id); }),
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActiveNav(e.target.id);
+        }),
       { threshold: 0.4 }
     );
     NAV.forEach((id) => {
@@ -393,60 +566,87 @@ export default function App() {
     return () => obs.disconnect();
   }, []);
 
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = (id) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   const CATS = ["All", ...new Set(SKILLS.map((s) => s.cat))];
-  const filteredSkills = skillFilter === "All" ? SKILLS : SKILLS.filter((s) => s.cat === skillFilter);
+  const filteredSkills =
+    skillFilter === "All" ? SKILLS : SKILLS.filter((s) => s.cat === skillFilter);
   const displayRepos = repos.length > 0 ? repos : FALLBACK_PROJECTS;
 
+  // ✅ FIX: External link handler — bypasses cursor:none CSS interference
+  const openLink = (url) => {
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
   return (
-    <div style={{
-      fontFamily: "'Segoe UI', system-ui, sans-serif",
-      background: "#040814",
-      color: "#e2e8f0",
-      minHeight: "100vh",
-      overflowX: "hidden",
-      cursor: "none",
-      position: "relative",
-    }}>
+    <div
+      style={{
+        fontFamily: "'Segoe UI', system-ui, sans-serif",
+        background: "#040814",
+        color: "#e2e8f0",
+        minHeight: "100vh",
+        overflowX: "hidden",
+        cursor: "none",
+        position: "relative",
+      }}
+    >
       <style>{`
         @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
         @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
         @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
         @keyframes spin{to{transform:rotate(360deg)}}
         @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(96,165,250,0.3)}50%{box-shadow:0 0 0 14px rgba(96,165,250,0)}}
+        @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
         *{box-sizing:border-box;margin:0;padding:0}
         html{scroll-behavior:smooth}
         ::-webkit-scrollbar{width:5px}
         ::-webkit-scrollbar-track{background:#040814}
         ::-webkit-scrollbar-thumb{background:#1e3a5f;border-radius:10px}
         .skill-pill:hover{background:rgba(96,165,250,0.15)!important;border-color:rgba(96,165,250,0.4)!important;color:#e2e8f0!important}
-        .proj-card:hover{border-color:rgba(96,165,250,0.35)!important;transform:translateY(-6px)!important}
+        .proj-card:hover{border-color:rgba(96,165,250,0.4)!important;transform:translateY(-8px)!important;box-shadow:0 20px 60px rgba(96,165,250,0.1)!important}
         .exp-card:hover{border-color:rgba(96,165,250,0.3)!important;background:rgba(96,165,250,0.04)!important}
         .nav-btn:hover{color:#e2e8f0!important}
         .contact-icon:hover{color:#60a5fa!important;transform:translateY(-3px)!important}
         .resume-btn:hover{background:rgba(96,165,250,0.2)!important;border-color:rgba(96,165,250,0.6)!important}
         .stat-card:hover{border-color:rgba(96,165,250,0.3)!important;transform:translateY(-4px)!important}
         .cat-btn:hover{background:rgba(96,165,250,0.1)!important}
-        a{cursor:none!important}
-        button{cursor:none!important}
-        input,textarea{cursor:none!important}
+        .clickable-link{cursor:pointer!important}
+        input,textarea{cursor:text!important}
+        button{cursor:pointer!important}
       `}</style>
 
       {/* ── CUSTOM CURSOR ── */}
-      <div style={{
-        position: "fixed", width: 12, height: 12, background: "#60a5fa",
-        borderRadius: "50%", pointerEvents: "none", zIndex: 9999,
-        left: mouse.x, top: mouse.y, transform: "translate(-50%,-50%)",
-        mixBlendMode: "screen",
-      }} />
-      <div style={{
-        position: "fixed", width: 38, height: 38,
-        border: "1.5px solid rgba(96,165,250,0.35)", borderRadius: "50%",
-        pointerEvents: "none", zIndex: 9998,
-        left: mouse.x, top: mouse.y, transform: "translate(-50%,-50%)",
-        transition: "left 0.1s ease,top 0.1s ease",
-      }} />
+      <div
+        style={{
+          position: "fixed",
+          width: 12,
+          height: 12,
+          background: "#60a5fa",
+          borderRadius: "50%",
+          pointerEvents: "none",
+          zIndex: 9999,
+          left: mouse.x,
+          top: mouse.y,
+          transform: "translate(-50%,-50%)",
+          mixBlendMode: "screen",
+        }}
+      />
+      <div
+        style={{
+          position: "fixed",
+          width: 38,
+          height: 38,
+          border: "1.5px solid rgba(96,165,250,0.35)",
+          borderRadius: "50%",
+          pointerEvents: "none",
+          zIndex: 9998,
+          left: mouse.x,
+          top: mouse.y,
+          transform: "translate(-50%,-50%)",
+          transition: "left 0.1s ease,top 0.1s ease",
+        }}
+      />
 
       {/* ── PARTICLES ── */}
       <Particles />
@@ -458,61 +658,114 @@ export default function App() {
         loop
         playsInline
         style={{
-          position: "fixed", inset: 0, width: "100%", height: "100%",
-          objectFit: "cover", opacity: 0.18, zIndex: 0,
+          position: "fixed",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          opacity: 0.18,
+          zIndex: 0,
         }}
       >
         <source src="/bg.mp4" type="video/mp4" />
       </video>
 
       {/* ── BACKGROUND MESH GLOWS ── */}
-      <div style={{
-        position: "fixed", top: "5%", left: "5%", width: 600, height: 600,
-        background: "radial-gradient(circle,rgba(96,165,250,0.07) 0%,transparent 70%)",
-        pointerEvents: "none", zIndex: 0,
-      }} />
-      <div style={{
-        position: "fixed", bottom: "10%", right: "5%", width: 500, height: 500,
-        background: "radial-gradient(circle,rgba(129,140,248,0.06) 0%,transparent 70%)",
-        pointerEvents: "none", zIndex: 0,
-      }} />
-      <div style={{
-        position: "fixed", top: "50%", left: "50%", width: 400, height: 400,
-        transform: "translate(-50%,-50%)",
-        background: "radial-gradient(circle,rgba(99,102,241,0.04) 0%,transparent 70%)",
-        pointerEvents: "none", zIndex: 0,
-      }} />
+      <div
+        style={{
+          position: "fixed",
+          top: "5%",
+          left: "5%",
+          width: 600,
+          height: 600,
+          background:
+            "radial-gradient(circle,rgba(96,165,250,0.07) 0%,transparent 70%)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+      <div
+        style={{
+          position: "fixed",
+          bottom: "10%",
+          right: "5%",
+          width: 500,
+          height: 500,
+          background:
+            "radial-gradient(circle,rgba(129,140,248,0.06) 0%,transparent 70%)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+      <div
+        style={{
+          position: "fixed",
+          top: "50%",
+          left: "50%",
+          width: 400,
+          height: 400,
+          transform: "translate(-50%,-50%)",
+          background:
+            "radial-gradient(circle,rgba(99,102,241,0.04) 0%,transparent 70%)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
 
       {/* ── DARK OVERLAY ── */}
-      <div style={{
-        position: "fixed", inset: 0, background: "rgba(4,8,20,0.55)", zIndex: 0,
-      }} />
+      <div
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "rgba(4,8,20,0.55)",
+          zIndex: 0,
+        }}
+      />
 
       {/* ══════════════════════════════
           NAVBAR
       ══════════════════════════════ */}
-      <header style={{
-        position: "fixed", top: 20, left: 0, right: 0,
-        display: "flex", justifyContent: "center", zIndex: 200,
-      }}>
-        <nav style={{
-          display: "flex", gap: 4,
-          background: "rgba(4,8,20,0.7)", backdropFilter: "blur(24px)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: 18, padding: "10px 20px",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
-        }}>
+      <header
+        style={{
+          position: "fixed",
+          top: 20,
+          left: 0,
+          right: 0,
+          display: "flex",
+          justifyContent: "center",
+          zIndex: 200,
+        }}
+      >
+        <nav
+          style={{
+            display: "flex",
+            gap: 4,
+            background: "rgba(4,8,20,0.7)",
+            backdropFilter: "blur(24px)",
+            border: "1px solid rgba(255,255,255,0.08)",
+            borderRadius: 18,
+            padding: "10px 20px",
+            boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+          }}
+        >
           {NAV.map((item) => (
             <button
               key={item}
               onClick={() => scrollTo(item)}
               className="nav-btn"
               style={{
-                background: activeNav === item ? "rgba(96,165,250,0.12)" : "transparent",
+                background:
+                  activeNav === item
+                    ? "rgba(96,165,250,0.12)"
+                    : "transparent",
                 border: "none",
                 color: activeNav === item ? "#60a5fa" : "#64748b",
-                fontSize: 11, fontWeight: 600, letterSpacing: "0.1em",
-                padding: "7px 14px", borderRadius: 10, transition: "all 0.2s",
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: "0.1em",
+                padding: "7px 14px",
+                borderRadius: 10,
+                transition: "all 0.2s",
               }}
             >
               {item.toUpperCase()}
@@ -524,59 +777,112 @@ export default function App() {
       {/* ══════════════════════════════
           HERO
       ══════════════════════════════ */}
-      <section id="home" style={{
-        position: "relative", zIndex: 10, minHeight: "100vh",
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-        padding: "0 8vw", gap: 40, flexWrap: "wrap",
-      }}>
+      <section
+        id="home"
+        style={{
+          position: "relative",
+          zIndex: 10,
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "0 8vw",
+          gap: 40,
+          flexWrap: "wrap",
+        }}
+      >
         {/* LEFT */}
-        <div style={{ flex: "1 1 340px", maxWidth: 580, animation: "fadeUp 0.9s ease both" }}>
+        <div
+          style={{
+            flex: "1 1 340px",
+            maxWidth: 580,
+            animation: "fadeUp 0.9s ease both",
+          }}
+        >
           {/* BADGE */}
-          <div style={{
-            display: "inline-flex", alignItems: "center", gap: 8,
-            background: "rgba(96,165,250,0.08)", border: "1px solid rgba(96,165,250,0.2)",
-            borderRadius: 100, padding: "6px 16px", marginBottom: 24,
-          }}>
-            <div style={{
-              width: 7, height: 7, borderRadius: "50%", background: "#4ade80",
-              animation: "pulse 2s infinite",
-            }} />
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              background: "rgba(96,165,250,0.08)",
+              border: "1px solid rgba(96,165,250,0.2)",
+              borderRadius: 100,
+              padding: "6px 16px",
+              marginBottom: 24,
+            }}
+          >
+            <div
+              style={{
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                background: "#4ade80",
+                animation: "pulse 2s infinite",
+              }}
+            />
             <span style={{ fontSize: 12, color: "#94a3b8", fontWeight: 500 }}>
               Available for freelance work
             </span>
           </div>
 
-          <h1 style={{
-            fontSize: "clamp(2.2rem,5.5vw,4rem)", fontWeight: 800,
-            lineHeight: 1.1, marginBottom: 16, color: "#f8fafc",
-          }}>
+          <h1
+            style={{
+              fontSize: "clamp(2.2rem,5.5vw,4rem)",
+              fontWeight: 800,
+              lineHeight: 1.1,
+              marginBottom: 16,
+              color: "#f8fafc",
+            }}
+          >
             Hi, I'm{" "}
-            <span style={{
-              background: "linear-gradient(135deg,#60a5fa,#818cf8,#a78bfa)",
-              WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-            }}>
+            <span
+              style={{
+                background:
+                  "linear-gradient(135deg,#60a5fa,#818cf8,#a78bfa)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
               Jidharth
             </span>
           </h1>
 
-          <div style={{
-            fontSize: "clamp(1rem,2.2vw,1.45rem)", color: "#94a3b8",
-            fontWeight: 400, minHeight: "2.2em", marginBottom: 20,
-          }}>
+          <div
+            style={{
+              fontSize: "clamp(1rem,2.2vw,1.45rem)",
+              color: "#94a3b8",
+              fontWeight: 400,
+              minHeight: "2.2em",
+              marginBottom: 20,
+            }}
+          >
             {typed}
-            <span style={{
-              display: "inline-block", width: 2.5, height: "1em",
-              background: "#60a5fa", marginLeft: 3, verticalAlign: "text-bottom",
-              animation: "blink 1s step-end infinite",
-            }} />
+            <span
+              style={{
+                display: "inline-block",
+                width: 2.5,
+                height: "1em",
+                background: "#60a5fa",
+                marginLeft: 3,
+                verticalAlign: "text-bottom",
+                animation: "blink 1s step-end infinite",
+              }}
+            />
           </div>
 
-          <p style={{
-            color: "#475569", fontSize: 16, lineHeight: 1.8, marginBottom: 36, maxWidth: 480,
-          }}>
-            I craft performant, visually stunning web experiences — from complex
-            real-time systems to pixel-perfect UI. Obsessed with clean code,
-            smooth animations, and delightful user experiences.
+          <p
+            style={{
+              color: "#475569",
+              fontSize: 16,
+              lineHeight: 1.8,
+              marginBottom: 36,
+              maxWidth: 480,
+            }}
+          >
+            I craft performant, visually stunning web experiences — from
+            complex real-time systems to pixel-perfect UI. Obsessed with
+            clean code, smooth animations, and delightful user experiences.
           </p>
 
           {/* CTA BUTTONS */}
@@ -586,47 +892,79 @@ export default function App() {
               style={{
                 padding: "13px 28px",
                 background: "linear-gradient(135deg,#2563eb,#4f46e5)",
-                border: "none", borderRadius: 12, color: "#fff",
-                fontSize: 14, fontWeight: 600, transition: "all 0.2s",
+                border: "none",
+                borderRadius: 12,
+                color: "#fff",
+                fontSize: 14,
+                fontWeight: 600,
+                transition: "all 0.2s",
                 boxShadow: "0 4px 20px rgba(37,99,235,0.35)",
               }}
             >
               View My Work →
             </button>
-            <a
-              href="/resume.pdf"
-              download
+            {/* ✅ FIX: Resume download uses onClick to avoid cursor:none interference */}
+            <button
+              onClick={() => openLink("/resume.pdf")}
               className="resume-btn"
               style={{
-                display: "inline-flex", alignItems: "center", gap: 8,
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
                 padding: "13px 28px",
                 background: "rgba(255,255,255,0.04)",
                 border: "1px solid rgba(255,255,255,0.12)",
-                borderRadius: 12, color: "#cbd5e1",
-                fontSize: 14, fontWeight: 600, textDecoration: "none",
+                borderRadius: 12,
+                color: "#cbd5e1",
+                fontSize: 14,
+                fontWeight: 600,
                 transition: "all 0.2s",
               }}
             >
               ↓ Resume
-            </a>
+            </button>
           </div>
 
           {/* STATS ROW */}
-          <div style={{ display: "flex", gap: 28, marginTop: 44, flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: 28,
+              marginTop: 44,
+              flexWrap: "wrap",
+            }}
+          >
             {STATS.map((s) => (
-              <div key={s.label} className="stat-card" style={{
-                textAlign: "left", transition: "all 0.25s",
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.07)",
-                borderRadius: 12, padding: "14px 20px",
-              }}>
-                <div style={{
-                  fontSize: "clamp(1.4rem,3vw,1.9rem)",
-                  fontWeight: 800, color: "#60a5fa", lineHeight: 1,
-                }}>
+              <div
+                key={s.label}
+                className="stat-card"
+                style={{
+                  textAlign: "left",
+                  transition: "all 0.25s",
+                  background: "rgba(255,255,255,0.03)",
+                  border: "1px solid rgba(255,255,255,0.07)",
+                  borderRadius: 12,
+                  padding: "14px 20px",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: "clamp(1.4rem,3vw,1.9rem)",
+                    fontWeight: 800,
+                    color: "#60a5fa",
+                    lineHeight: 1,
+                  }}
+                >
                   {s.value}
                 </div>
-                <div style={{ fontSize: 11, color: "#475569", marginTop: 4, fontWeight: 500 }}>
+                <div
+                  style={{
+                    fontSize: 11,
+                    color: "#475569",
+                    marginTop: 4,
+                    fontWeight: 500,
+                  }}
+                >
                   {s.label}
                 </div>
               </div>
@@ -635,55 +973,89 @@ export default function App() {
         </div>
 
         {/* RIGHT — PROFILE */}
-        <div style={{
-          flex: "0 0 auto", display: "flex", justifyContent: "center",
-          animation: "fadeUp 1.1s ease both",
-        }}>
-          <div style={{ position: "relative", animation: "float 5s ease-in-out infinite" }}>
+        <div
+          style={{
+            flex: "0 0 auto",
+            display: "flex",
+            justifyContent: "center",
+            animation: "fadeUp 1.1s ease both",
+          }}
+        >
+          <div
+            style={{
+              position: "relative",
+              animation: "float 5s ease-in-out infinite",
+            }}
+          >
             {/* Orbit rings */}
-            <div style={{
-              position: "absolute", inset: -28, borderRadius: "50%",
-              border: "1px dashed rgba(96,165,250,0.12)",
-              animation: "spin 18s linear infinite",
-            }} />
-            <div style={{
-              position: "absolute", inset: -52, borderRadius: "50%",
-              border: "1px dashed rgba(129,140,248,0.07)",
-              animation: "spin 30s linear infinite reverse",
-            }} />
+            <div
+              style={{
+                position: "absolute",
+                inset: -28,
+                borderRadius: "50%",
+                border: "1px dashed rgba(96,165,250,0.12)",
+                animation: "spin 18s linear infinite",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: -52,
+                borderRadius: "50%",
+                border: "1px dashed rgba(129,140,248,0.07)",
+                animation: "spin 30s linear infinite reverse",
+              }}
+            />
             {/* Glow blob */}
-            <div style={{
-              position: "absolute", inset: -16, borderRadius: "50%",
-              background: "radial-gradient(circle,rgba(96,165,250,0.15),transparent 70%)",
-            }} />
-            <div style={{
-              position: "absolute", inset: -4, borderRadius: "50%",
-              border: "2px solid rgba(96,165,250,0.3)",
-            }} />
+            <div
+              style={{
+                position: "absolute",
+                inset: -16,
+                borderRadius: "50%",
+                background:
+                  "radial-gradient(circle,rgba(96,165,250,0.15),transparent 70%)",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: -4,
+                borderRadius: "50%",
+                border: "2px solid rgba(96,165,250,0.3)",
+              }}
+            />
 
             {!imgError ? (
               <img
                 src="/profile.jpeg"
                 alt="Jidharth"
                 style={{
-                  width: 240, height: 240, borderRadius: "50%",
-                  objectFit: "cover", display: "block",
+                  width: 240,
+                  height: 240,
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  display: "block",
                   border: "3px solid rgba(96,165,250,0.2)",
                 }}
                 onError={() => setImgError(true)}
               />
             ) : (
-              <div style={{
-                width: 240, height: 240, borderRadius: "50%",
-                background: "linear-gradient(135deg,#1e3a5f,#312e81)",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 80, border: "3px solid rgba(96,165,250,0.2)",
-              }}>
+              <div
+                style={{
+                  width: 240,
+                  height: 240,
+                  borderRadius: "50%",
+                  background: "linear-gradient(135deg,#1e3a5f,#312e81)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 80,
+                  border: "3px solid rgba(96,165,250,0.2)",
+                }}
+              >
                 👨‍💻
               </div>
             )}
-
-
           </div>
         </div>
       </section>
@@ -691,25 +1063,51 @@ export default function App() {
       {/* ══════════════════════════════
           ABOUT
       ══════════════════════════════ */}
-      <section id="about" style={{ position: "relative", zIndex: 10, padding: "100px 8vw" }}>
+      <section
+        id="about"
+        style={{ position: "relative", zIndex: 10, padding: "100px 8vw" }}
+      >
         <SectionHeader title="About Me" sub="Who I am & what drives me" />
 
-        <div style={{
-          display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))",
-          gap: 32, maxWidth: 1100, margin: "0 auto",
-        }}>
-          <div style={{
-            background: "rgba(255,255,255,0.025)",
-            border: "1px solid rgba(255,255,255,0.07)",
-            borderRadius: 20, padding: 36,
-          }}>
-            <h3 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16 }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))",
+            gap: 32,
+            maxWidth: 1100,
+            margin: "0 auto",
+          }}
+        >
+          <div
+            style={{
+              background: "rgba(255,255,255,0.025)",
+              border: "1px solid rgba(255,255,255,0.07)",
+              borderRadius: 20,
+              padding: 36,
+            }}
+          >
+            <h3
+              style={{
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#f1f5f9",
+                marginBottom: 16,
+              }}
+            >
               The Story
             </h3>
-            <p style={{ color: "#64748b", lineHeight: 1.85, fontSize: 15, marginBottom: 16 }}>
-              I'm Jidharth, a passionate developer currently pursuing my
-              BE in Computer Science. I started with curiosity and a browser
-              console — now I build full-stack apps with real users and real impact.
+            <p
+              style={{
+                color: "#64748b",
+                lineHeight: 1.85,
+                fontSize: 15,
+                marginBottom: 16,
+              }}
+            >
+              I'm Jidharth, a passionate developer currently pursuing my BE
+              in Computer Science. I started with curiosity and a browser
+              console — now I build full-stack apps with real users and real
+              impact.
             </p>
             <p style={{ color: "#64748b", lineHeight: 1.85, fontSize: 15 }}>
               When I'm not coding, I explore open source, experiment with
@@ -717,20 +1115,81 @@ export default function App() {
               great software is 50% engineering and 50% design thinking.
             </p>
           </div>
+
+          {/* ✅ UPGRADE: Added a quick-facts card */}
+          <div
+            style={{
+              background: "rgba(255,255,255,0.025)",
+              border: "1px solid rgba(255,255,255,0.07)",
+              borderRadius: 20,
+              padding: 36,
+            }}
+          >
+            <h3
+              style={{
+                fontSize: 20,
+                fontWeight: 700,
+                color: "#f1f5f9",
+                marginBottom: 20,
+              }}
+            >
+              Quick Facts
+            </h3>
+            {[
+              { icon: "🎓", label: "Degree", value: "BE Computer Science" },
+              { icon: "📍", label: "Location", value: "India" },
+              { icon: "💼", label: "Status", value: "Open to opportunities" },
+              { icon: "🌐", label: "GitHub", value: `@${GITHUB_USERNAME}` },
+              { icon: "⚡", label: "Passion", value: "UI/UX + Systems" },
+            ].map((f) => (
+              <div
+                key={f.label}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 14,
+                  marginBottom: 14,
+                  padding: "10px 14px",
+                  background: "rgba(255,255,255,0.03)",
+                  borderRadius: 10,
+                  border: "1px solid rgba(255,255,255,0.05)",
+                }}
+              >
+                <span style={{ fontSize: 18 }}>{f.icon}</span>
+                <div>
+                  <div style={{ fontSize: 11, color: "#475569", fontWeight: 600 }}>
+                    {f.label}
+                  </div>
+                  <div style={{ fontSize: 14, color: "#cbd5e1", fontWeight: 500 }}>
+                    {f.value}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ══════════════════════════════
           SKILLS
       ══════════════════════════════ */}
-      <section id="skills" ref={skillsRef} style={{ position: "relative", zIndex: 10, padding: "100px 8vw" }}>
+      <section
+        id="skills"
+        ref={skillsRef}
+        style={{ position: "relative", zIndex: 10, padding: "100px 8vw" }}
+      >
         <SectionHeader title="Skills & Tech" sub="Tools I use to build great things" />
 
         {/* FILTER PILLS */}
-        <div style={{
-          display: "flex", justifyContent: "center", gap: 10,
-          flexWrap: "wrap", marginBottom: 48,
-        }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            gap: 10,
+            flexWrap: "wrap",
+            marginBottom: 48,
+          }}
+        >
           {CATS.map((c) => (
             <button
               key={c}
@@ -738,11 +1197,17 @@ export default function App() {
               className="cat-btn"
               style={{
                 padding: "8px 20px",
-                background: skillFilter === c ? "rgba(96,165,250,0.15)" : "rgba(255,255,255,0.04)",
-                border: skillFilter === c
-                  ? "1px solid rgba(96,165,250,0.4)"
-                  : "1px solid rgba(255,255,255,0.07)",
-                borderRadius: 100, fontSize: 13, fontWeight: 500,
+                background:
+                  skillFilter === c
+                    ? "rgba(96,165,250,0.15)"
+                    : "rgba(255,255,255,0.04)",
+                border:
+                  skillFilter === c
+                    ? "1px solid rgba(96,165,250,0.4)"
+                    : "1px solid rgba(255,255,255,0.07)",
+                borderRadius: 100,
+                fontSize: 13,
+                fontWeight: 500,
                 color: skillFilter === c ? "#60a5fa" : "#64748b",
                 transition: "all 0.2s",
               }}
@@ -752,17 +1217,25 @@ export default function App() {
           ))}
         </div>
 
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))",
-          gap: 24, maxWidth: 1100, margin: "0 auto",
-        }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))",
+            gap: 24,
+            maxWidth: 1100,
+            margin: "0 auto",
+          }}
+        >
           {filteredSkills.map((skill) => (
-            <div key={skill.name} style={{
-              background: "rgba(255,255,255,0.025)",
-              border: "1px solid rgba(255,255,255,0.07)",
-              borderRadius: 16, padding: "20px 24px",
-            }}>
+            <div
+              key={skill.name}
+              style={{
+                background: "rgba(255,255,255,0.025)",
+                border: "1px solid rgba(255,255,255,0.07)",
+                borderRadius: 16,
+                padding: "20px 24px",
+              }}
+            >
               <SkillBar skill={skill} visible={skillsVisible} />
             </div>
           ))}
@@ -772,162 +1245,182 @@ export default function App() {
       {/* ══════════════════════════════
           PROJECTS
       ══════════════════════════════ */}
-      <section id="projects" style={{ position: "relative", zIndex: 10, padding: "100px 8vw" }}>
+      <section
+        id="projects"
+        style={{ position: "relative", zIndex: 10, padding: "100px 8vw" }}
+      >
         <SectionHeader title="Projects" sub="Things I've built & shipped" />
 
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))",
-          gap: 22, maxWidth: 1100, margin: "0 auto",
-        }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill,minmax(300px,1fr))",
+            gap: 22,
+            maxWidth: 1100,
+            margin: "0 auto",
+          }}
+        >
+          {/* ✅ FIX: ProjectCard uses onClick + window.open() — no broken <a> tag */}
           {displayRepos.map((repo) => (
-            <div
-              key={repo.id}
-              className="proj-card"
-              style={{
-                background: "rgba(255,255,255,0.025)",
-                border: "1px solid rgba(255,255,255,0.07)",
-                borderRadius: 18, padding: 26,
-                transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)",
-                display: "flex", flexDirection: "column",
-              }}
-            >
-              <div style={{
-                display: "flex", justifyContent: "space-between",
-                alignItems: "flex-start", marginBottom: 12,
-              }}>
-                <div style={{ fontSize: 28 }}>📁</div>
-                <a
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: "#64748b", fontSize: 18, textDecoration: "none" }}
-                >
-                  ↗
-                </a>
-              </div>
-
-              <h3 style={{ fontSize: 17, fontWeight: 700, color: "#e2e8f0", marginBottom: 8 }}>
-                {repo.name}
-              </h3>
-              <p style={{
-                fontSize: 14, color: "#475569", lineHeight: 1.65,
-                flexGrow: 1, marginBottom: 20,
-              }}>
-                {repo.description || "No description provided."}
-              </p>
-
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <div style={{
-                    width: 11, height: 11, borderRadius: "50%",
-                    background: LANG_COLORS[repo.language] || "#64748b",
-                  }} />
-                  <span style={{ fontSize: 12, color: "#475569" }}>
-                    {repo.language || "Code"}
-                  </span>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                  <span style={{ fontSize: 13 }}>⭐</span>
-                  <span style={{ fontSize: 12, color: "#475569" }}>
-                    {repo.stargazers_count || 0}
-                  </span>
-                </div>
-              </div>
-            </div>
+            <ProjectCard key={repo.id} repo={repo} />
           ))}
         </div>
 
         <div style={{ textAlign: "center", marginTop: 40 }}>
-          <a
-            href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* ✅ FIX: All external links use onClick + window.open() */}
+          <button
+            onClick={() =>
+              openLink(
+                `https://github.com/${GITHUB_USERNAME}?tab=repositories`
+              )
+            }
             className="resume-btn"
             style={{
-              display: "inline-flex", alignItems: "center", gap: 8,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
               padding: "13px 30px",
               background: "rgba(255,255,255,0.04)",
               border: "1px solid rgba(255,255,255,0.1)",
-              borderRadius: 12, color: "#94a3b8",
-              fontSize: 14, fontWeight: 600, textDecoration: "none",
+              borderRadius: 12,
+              color: "#94a3b8",
+              fontSize: 14,
+              fontWeight: 600,
               transition: "all 0.2s",
             }}
           >
             View All on GitHub →
-          </a>
+          </button>
         </div>
       </section>
 
       {/* ══════════════════════════════
           EXPERIENCE
       ══════════════════════════════ */}
-      <section id="experience" style={{ position: "relative", zIndex: 10, padding: "100px 8vw" }}>
+      <section
+        id="experience"
+        style={{ position: "relative", zIndex: 10, padding: "100px 8vw" }}
+      >
         <SectionHeader title="Experience" sub="My professional journey" />
 
-        <div style={{ maxWidth: 800, margin: "0 auto", position: "relative" }}>
+        <div
+          style={{
+            maxWidth: 800,
+            margin: "0 auto",
+            position: "relative",
+          }}
+        >
           {/* Timeline line */}
-          <div style={{
-            position: "absolute", left: 22, top: 10, bottom: 10, width: 1,
-            background: "linear-gradient(to bottom,transparent,rgba(96,165,250,0.25),transparent)",
-          }} />
+          <div
+            style={{
+              position: "absolute",
+              left: 22,
+              top: 10,
+              bottom: 10,
+              width: 1,
+              background:
+                "linear-gradient(to bottom,transparent,rgba(96,165,250,0.25),transparent)",
+            }}
+          />
 
           {EXPERIENCE.map((exp, i) => (
             <div
               key={i}
               className="exp-card"
               style={{
-                display: "flex", gap: 28, marginBottom: 32,
+                display: "flex",
+                gap: 28,
+                marginBottom: 32,
                 background: "rgba(255,255,255,0.025)",
                 border: "1px solid rgba(255,255,255,0.07)",
-                borderRadius: 18, padding: "24px 28px",
+                borderRadius: 18,
+                padding: "24px 28px",
                 transition: "all 0.3s",
               }}
             >
               <div style={{ flexShrink: 0, paddingTop: 4 }}>
-                <div style={{
-                  width: 12, height: 12, borderRadius: "50%",
-                  background: "linear-gradient(135deg,#60a5fa,#818cf8)",
-                  boxShadow: "0 0 12px rgba(96,165,250,0.4)",
-                }} />
+                <div
+                  style={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: "50%",
+                    background: "linear-gradient(135deg,#60a5fa,#818cf8)",
+                    boxShadow: "0 0 12px rgba(96,165,250,0.4)",
+                  }}
+                />
               </div>
 
               <div style={{ flex: 1 }}>
-                <div style={{
-                  display: "flex", justifyContent: "space-between",
-                  flexWrap: "wrap", gap: 8, marginBottom: 8,
-                }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    flexWrap: "wrap",
+                    gap: 8,
+                    marginBottom: 8,
+                  }}
+                >
                   <div>
-                    <h3 style={{ fontSize: 17, fontWeight: 700, color: "#f1f5f9" }}>
+                    <h3
+                      style={{
+                        fontSize: 17,
+                        fontWeight: 700,
+                        color: "#f1f5f9",
+                      }}
+                    >
                       {exp.role}
                     </h3>
-                    <span style={{ fontSize: 14, color: "#60a5fa", fontWeight: 500 }}>
+                    <span
+                      style={{
+                        fontSize: 14,
+                        color: "#60a5fa",
+                        fontWeight: 500,
+                      }}
+                    >
                       {exp.company}
                     </span>
                   </div>
-                  <span style={{
-                    fontSize: 12, color: "#475569", fontWeight: 500,
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.07)",
-                    borderRadius: 8, padding: "4px 12px",
-                    alignSelf: "flex-start",
-                  }}>
+                  <span
+                    style={{
+                      fontSize: 12,
+                      color: "#475569",
+                      fontWeight: 500,
+                      background: "rgba(255,255,255,0.04)",
+                      border: "1px solid rgba(255,255,255,0.07)",
+                      borderRadius: 8,
+                      padding: "4px 12px",
+                      alignSelf: "flex-start",
+                    }}
+                  >
                     {exp.period}
                   </span>
                 </div>
 
-                <p style={{ fontSize: 14, color: "#64748b", lineHeight: 1.7, marginBottom: 14 }}>
+                <p
+                  style={{
+                    fontSize: 14,
+                    color: "#64748b",
+                    lineHeight: 1.7,
+                    marginBottom: 14,
+                  }}
+                >
                   {exp.desc}
                 </p>
 
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {exp.tags.map((tag) => (
-                    <span key={tag} style={{
-                      fontSize: 11, fontWeight: 600,
-                      background: "rgba(96,165,250,0.08)",
-                      border: "1px solid rgba(96,165,250,0.2)",
-                      color: "#60a5fa", borderRadius: 6, padding: "3px 10px",
-                    }}>
+                    <span
+                      key={tag}
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 600,
+                        background: "rgba(96,165,250,0.08)",
+                        border: "1px solid rgba(96,165,250,0.2)",
+                        color: "#60a5fa",
+                        borderRadius: 6,
+                        padding: "3px 10px",
+                      }}
+                    >
                       {tag}
                     </span>
                   ))}
@@ -941,33 +1434,66 @@ export default function App() {
       {/* ══════════════════════════════
           CONTACT
       ══════════════════════════════ */}
-      <section id="contact" style={{
-        position: "relative", zIndex: 10, padding: "100px 8vw", textAlign: "center",
-      }}>
-        <SectionHeader title="Let's Connect" sub="Open to opportunities & collaborations" />
+      <section
+        id="contact"
+        style={{
+          position: "relative",
+          zIndex: 10,
+          padding: "100px 8vw",
+          textAlign: "center",
+        }}
+      >
+        <SectionHeader
+          title="Let's Connect"
+          sub="Open to opportunities & collaborations"
+        />
 
-        <div style={{
-          maxWidth: 640, margin: "0 auto",
-          background: "rgba(255,255,255,0.025)",
-          border: "1px solid rgba(255,255,255,0.07)",
-          borderRadius: 24, padding: "44px 40px",
-          position: "relative", overflow: "hidden",
-        }}>
-          <div style={{
-            position: "absolute", inset: 0,
-            background: "radial-gradient(ellipse at center top,rgba(96,165,250,0.06),transparent 65%)",
-            pointerEvents: "none",
-          }} />
+        <div
+          style={{
+            maxWidth: 640,
+            margin: "0 auto",
+            background: "rgba(255,255,255,0.025)",
+            border: "1px solid rgba(255,255,255,0.07)",
+            borderRadius: 24,
+            padding: "44px 40px",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "radial-gradient(ellipse at center top,rgba(96,165,250,0.06),transparent 65%)",
+              pointerEvents: "none",
+            }}
+          />
 
-          <p style={{ fontSize: 15, color: "#64748b", lineHeight: 1.8, marginBottom: 32 }}>
-            Have a project, collab idea, or just want to say hi?<br />
+          <p
+            style={{
+              fontSize: 15,
+              color: "#64748b",
+              lineHeight: 1.8,
+              marginBottom: 32,
+            }}
+          >
+            Have a project, collab idea, or just want to say hi?
+            <br />
             Drop a message — I'll reply within 24h.
           </p>
 
           <ContactForm />
 
-          {/* SOCIAL ICONS */}
-          <div style={{ display: "flex", justifyContent: "center", gap: 24, marginTop: 36 }}>
+          {/* SOCIAL ICONS — ✅ FIX: All use onClick + window.open() */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              gap: 24,
+              marginTop: 36,
+            }}
+          >
             {[
               {
                 label: "GitHub",
@@ -997,32 +1523,40 @@ export default function App() {
                 ),
               },
             ].map(({ label, href, svg }) => (
-              <a
+              <button
                 key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => openLink(href)}
                 className="contact-icon"
                 title={label}
                 style={{
-                  color: "#475569", transition: "all 0.25s",
-                  textDecoration: "none", display: "flex",
+                  color: "#475569",
+                  transition: "all 0.25s",
+                  background: "none",
+                  border: "none",
+                  padding: 0,
+                  display: "flex",
+                  alignItems: "center",
                 }}
               >
                 {svg}
-              </a>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{
-        position: "relative", zIndex: 10,
-        textAlign: "center", padding: "28px",
-        color: "#1e293b", fontSize: 13,
-        borderTop: "1px solid rgba(255,255,255,0.05)",
-      }}>
+      <footer
+        style={{
+          position: "relative",
+          zIndex: 10,
+          textAlign: "center",
+          padding: "28px",
+          color: "#1e293b",
+          fontSize: 13,
+          borderTop: "1px solid rgba(255,255,255,0.05)",
+        }}
+      >
         <span>Designed & Built by </span>
         <span style={{ color: "#60a5fa", fontWeight: 600 }}>Jidharth</span>
         <span> · © 2026 · Made with ❤️ & React</span>
